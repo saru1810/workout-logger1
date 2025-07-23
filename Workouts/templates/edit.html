@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Workout - Workout Logger</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #0f172a;
+            color: #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 20px 40px;
+            background: #1e293b;
+        }
+        .header img {
+            width: 50px;
+            height: 50px;
+            margin-right: 12px;
+        }
+        .header h1 {
+            font-size: 24px;
+        }
+        .form-container {
+             background: #1e293b;
+             padding: 40px 50px;
+             border-radius: 20px;
+             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+             width: 100%;
+             max-width: 600px; 
+             margin-top: 60px; 
+        }
+        .form-container h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #091c3b;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            background: #334155;
+            color: #091c3b;
+            font-size: 14px;
+        }
+        .form-group textarea {
+            resize: vertical;
+            height: 80px;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #22d3ee;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        .btn:hover {
+            background: #06b6d4;
+        }
+        .extra-links {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .extra-links a {
+            color: #22d3ee;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'workouts/images/logo.png' %}" alt="Logo">
+    <h1>WorkoutLogger.com</h1>
+</div>
+
+<div class="form-container">
+    <h2>Edit Workout</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Update Workout</button>
+    </form>
+
+    <div class="extra-links">
+        <p><a href="{% url 'dashboard' %}">← Back to Dashboard</a></p>
+    </div>
+</div>
+
+</body>
+</html>

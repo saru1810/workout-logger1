@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Logger - Dashboard</title>
+    <style>
+        /* Existing styles here... */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: #1e293b;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-left img {
+            width: 50px;
+            height: 50px;
+            margin-right: 12px;
+        }
+
+        .header-left h1 {
+            font-size: 24px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #22d3ee;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #06b6d4;
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 110%;
+            background-color: #1e293b;
+            min-width: 160px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        .dropdown-menu a {
+            color: #f8fafc;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #334155;
+        }
+
+        .profile-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Workout list styling */
+        .workouts-container {
+            max-width: 800px;
+            width: 100%;
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        .workout-card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .workout-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .workout-card p {
+            margin-bottom: 6px;
+            color: #cbd5e1;
+        }
+
+        .workout-actions {
+            margin-top: 10px;
+        }
+
+        .workout-actions a {
+            color: #22d3ee;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 14px;
+        }
+
+        .workout-actions a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <img src="{% static 'workouts/images/logo.png' %}" alt="Logo">
+        <h1>WorkoutLogger.com</h1>
+    </div>
+    <div class="header-right">
+        <a href="{% url 'home' %}" class="btn">Home</a>
+        <a href="{% url 'add_workout' %}" class="btn">+ Add Workout</a>
+
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+            <button class="profile-btn">👤</button>
+            <div class="dropdown-menu">
+                <a href="{% url 'profile' %}">View Profile</a>
+                <!-- Optional: <a href="#">Settings</a> -->
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="workouts-container">
+    <h2>Your Workouts</h2>
+    {% if workouts %}
+        {% for workout in workouts %}
+        <div class="workout-card">
+           <h3>{{ workout.workout_name }} ({{ workout.workout_type }})</h3>
+           <p><strong>Duration:</strong> {{ workout.duration }} mins</p>
+           <p><strong>Date:</strong> {{ workout.date }}</p>
+           <p><strong>Notes:</strong> {{ workout.notes }}</p>
+
+            <div class="workout-actions">
+                <a href="{% url 'edit_workout' workout.id %}">Edit</a>
+                <a href="{% url 'delete_workout' workout.id %}">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="margin-top:20px;">No workouts logged yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

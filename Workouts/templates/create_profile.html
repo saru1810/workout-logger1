@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Profile</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0b0c2a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: linear-gradient(145deg, #12143f, #1a1c4f);
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+            width: 100%;
+            max-width: 480px;
+            transition: 0.3s ease-in-out;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #00ffff;
+            margin-bottom: 30px;
+            font-size: 30px;
+            letter-spacing: 1.2px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+            color: #ddd;
+            font-size: 15px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            background: #21234a;
+            border: 1px solid #2a2d5a;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Remove number spinner arrows */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        button {
+            width: 100%;
+            background: #00bfff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #0099cc;
+            transform: translateY(-1px);
+        }
+
+        .quote {
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            color: #00ffff;
+            font-size: 15px;
+            text-shadow: 0 0 5px rgba(0,255,255,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Complete Your Profile</h2>
+        <form method="post">
+            {% csrf_token %}
+            
+            <label for="bio">Your Bio</label>
+            <textarea name="bio" id="bio" placeholder="Tell us about yourself..."></textarea>
+
+            <label for="age">Age</label>
+            <input type="number" name="age" id="age" placeholder="Enter your age">
+
+            <label for="gender">Gender</label>
+            <select name="gender" id="gender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label for="height">Height (cm)</label>
+            <input type="number" name="height" id="height" placeholder="e.g., 175">
+
+            <label for="weight">Weight (kg)</label>
+            <input type="number" name="weight" id="weight" placeholder="e.g., 68">
+
+            <button type="submit">Save Profile</button>
+        </form>
+        <div class="quote">"Your transformation starts today."</div>
+    </div>
+</body>
+</html>

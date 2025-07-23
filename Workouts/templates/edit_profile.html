@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h2>Edit Profile</h2>
+
+    <form method="POST" action="{% url 'edit_profile' %}" class="profile-form">
+        {% csrf_token %}
+        
+        <label for="age">Age:</label>
+        <input type="number" name="age" id="age" value="{{ profile.age }}" required>
+
+        <label for="height">Height (cm):</label>
+        <input type="number" name="height" id="height" value="{{ profile.height }}" required>
+
+        <label for="weight">Weight (kg):</label>
+        <input type="number" name="weight" id="weight" value="{{ profile.weight }}" required>
+
+        <button type="submit" class="btn">Save Changes</button>
+    </form>
+</div>
+{% endblock %}
