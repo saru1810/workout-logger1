@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Workout - Workout Logger</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 20px 40px;
+            background: #1e293b;
+        }
+
+        .header img {
+            width: 50px;
+            height: 50px;
+            margin-right: 12px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+        }
+
+        .form-container {
+            background: #1e293b;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            margin-top: 40px;
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #22d3ee;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #06b6d4;
+        }
+
+        .extra-links {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .extra-links a {
+            color: #22d3ee;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            background: #334155;
+            color: #f1f5f9;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'workouts/images/logo.png' %}" alt="Logo">
+    <h1>WorkoutLogger.com</h1>
+</div>
+
+<div class="form-container">
+    <h2>Add New Workout</h2>
+
+    <form method="POST" action="/add-workout/">
+        {% csrf_token %}
+        
+        <label for="workout_name">Workout Name</label>
+        <input type="text" name="workout_name" id="workout_name" required>
+
+        <label for="workout_type">Workout Type</label>
+        <select name="workout_type" id="workout_type" required>
+            <option value="">--Select--</option>
+            <option value="Strength">Strength</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Flexibility">Flexibility</option>
+            <option value="Mobility">Mobility</option>
+            <option value="HIIT">HIIT</option>
+            <option value="Other">Other</option>
+        </select>
+
+       <label for="sets">Sets</label>
+       <input type="number" name="sets" id="sets" required>
+       
+       <label for="pr">reps (Number of counts)</label>
+       <input type="text" name="reps" id="reps" placeholder="Eg: 15 till failure ">
+
+
+        <label for="notes">Notes</label>
+        <textarea name="notes" id="notes" placeholder="Eg: Focused on form, felt great today."></textarea>
+
+        <button type="submit" class="btn">Add Workout</button>
+    </form>
+
+    <div class="extra-links">
+        <p><a href="{% url 'dashboard' %}">← Back to Dashboard</a></p>
+    </div>
+</div>
+
+</body>
+</html>

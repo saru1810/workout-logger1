@@ -1,0 +1,115 @@
+.profile-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.profile-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.profile-image-section {
+  text-align: center;
+}
+
+.profile-image {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.username {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.profile-form-section {
+  flex: 1;
+  min-width: 300px;
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.profile-form-section form {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-form-section label {
+  font-weight: 600;
+  margin: 12px 0 5px;
+}
+
+.profile-form-section input,
+.profile-form-section textarea,
+.profile-form-section select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.profile-form-section button {
+  background-color: #0066cc;
+  color: white;
+  padding: 12px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s;
+}
+
+.profile-form-section button:hover {
+  background-color: #004a99;
+}
+
+.profile-stats {
+  margin-top: 40px;
+  background-color: #eef3f8;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.profile-stats h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+}
+
+.stat-number {
+  font-size: 2rem;
+  color: #0066cc;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: #555;
+}

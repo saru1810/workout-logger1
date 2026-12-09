@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Logger - Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 350px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header img {
+            width: 50px;
+            height: 50px;
+            margin-right: 12px;
+        }
+
+        .header h1 {
+            color: #f8fafc;
+            font-size: 20px;
+        }
+
+        .login-container {
+            background: #1e293b;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .login-container h2 {
+            color: #f8fafc;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            background: #334155;
+            color: #f1f5f9;
+            font-size: 14px;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #22d3ee;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #06b6d4;
+        }
+
+        .extra-links {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .extra-links p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .extra-links a {
+            color: #22d3ee;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById("password");
+        const icon = event.target;
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            icon.textContent = "🙈";
+        } else {
+            passwordInput.type = "password";
+            icon.textContent = "👁️";
+        }
+    }
+</script>
+
+
+<body>
+
+<div class="header">
+    <img src="{% static 'workouts/images/logo.png' %}" alt="Logo">
+    <h1>WorkoutLogger.com</h1>
+</div>
+
+<div class="login-container">
+    <h2>Login</h2>
+    {% if messages %}
+    <div style="background: #fee2e2; color: #b91c1c; padding: 12px; border-radius: 8px; margin-bottom: 16px; text-align: center;">
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    </div>
+    {% endif %}
+    <form method="POST" action="/login/">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+
+       <div class="form-group">
+    <label for="password">Password</label>
+    <div style="position: relative;">
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <span onclick="togglePassword()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; font-size: 14px;">
+            👁️
+        </span>
+    </div>
+</div>
+
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+    <div class="extra-links">
+        <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+        <p><a href="{% url 'home' %}">← Back to Home</a></p>
+    </div>
+</div>
+
+</body>
+</html>
